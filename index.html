@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Professor Ben-David Anti-Sleep Eye-Opener</title>
+    <style>
+        /* --- CORE STYLES --- */
+        :root { --bg: #050505; --accent: #bb0000; --text: #fff; --gray: #222; }
+        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.5; overflow-x: hidden; }
+        
+        /* --- UTILS --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--accent); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; border: none; cursor: pointer; font-size: 1rem; width: auto;}
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--accent); }
+        .section-title { font-size: 2.5rem; margin-bottom: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: -1px; }
+        .text-muted { color: #aaa; font-size: 0.9rem; margin-top: 10px; display: block;}
+
+        /* --- NAV --- */
+        nav { padding: 10px 0; position: fixed; width: 100%; top: 0; z-index: 100; background: rgba(5,5,5,0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 0 15px; }
+        .logo { font-weight: 900; font-size: 0.9rem; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; }
+
+        /* --- HERO --- */
+        header { height: 85vh; min-height: 500px; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding-top: 60px;}
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.6; }
+        .hero-bg video { width: 100%; height: 100%; object-fit: cover; }
+        .hero-content { z-index: 2; padding: 0 20px; }
+        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin-bottom: 15px; text-shadow: 0 10px 40px black; }
+        .hero-content p { font-size: 1.1rem; color: #ccc; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* --- MODELS GRID --- */
+        .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 40px 0; }
+        .model-card { background: #111; border: 1px solid #333; border-radius: 15px; overflow: hidden; transition: 0.3s; position: relative; display: flex; flex-direction: column;}
+        .model-card img { width: 100%; height: 280px; object-fit: cover; }
+        .model-info { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .price { color: var(--accent); font-size: 1.4rem; font-weight: bold; margin: 10px 0; display: block; }
+        .badge { position: absolute; top: 10px; right: 10px; background: var(--accent); color: white; padding: 5px 10px; font-size: 0.7rem; border-radius: 4px; font-weight: bold; }
+
+        /* --- R&D ARCHIVES --- */
+        .beta-section { padding: 60px 0; background: #0a0a0a; border-top: 1px solid #222; }
+        .beta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .beta-item video { width: 100%; border-radius: 10px; border: 1px solid #333; background: #000; }
+        .beta-label { display: block; margin: 10px 0; font-family: monospace; color: #666; font-size: 0.8rem; text-align: center;}
+        
+        /* --- ORDER BOX --- */
+        .order-section { padding: 60px 0; background: linear-gradient(to top, #111, #050505); }
+        .order-box { background: #111; max-width: 700px; margin: 0 auto; padding: 30px 20px; border-radius: 20px; border: 1px solid #333; }
+        .order-box img { width: 100%; height: auto; display: block; margin: 0 auto 20px; border-radius: 10px; }
+        
+        input, select { width: 100%; padding: 12px; background: #050505; border: 1px solid #333; color: white; margin-bottom: 15px; border-radius: 8px; font-size: 1rem; box-sizing: border-box;}
+        input:focus, select:focus { outline: 1px solid var(--accent); }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px;}
+        .modal-box { background: #fff; color: #000; padding: 30px; border-radius: 10px; width: 100%; max-width: 400px; text-align: center; }
+
+        /* --- MOBILE SPECIFIC --- */
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .logo { font-size: 0.75rem; }
+            .btn { width: 100%; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo">The Professor Ben-David<br><span style="color:var(--accent)">Anti-Sleep Eye-Opener</span></div>
+            <a href="#buy" class="btn" style="padding: 8px 15px; font-size: 0.8rem; width: auto;">Pre-Order</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-bg">
+            <video id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="hero.png">
+                <source src="video.mp4#t=0.001" type="video/mp4">
+            </video>
+        </div>
+        <div class="container hero-content">
+            <h1>WAKE UP.<br>GET HIRED.</h1>
+            <p>The only biometric device guaranteed to keep your eyes physically open during lectures.</p>
+            <a href="#models" class="btn">View Models</a>
+        </div>
+    </header>
+
+    <section id="models" class="container">
+        <h2 class="section-title" style="margin-top: 60px;">Career Trajectory</h2>
+        <div class="models-grid">
+            <div class="model-card">
+                <img src="standard.png" alt="Standard Model">
+                <div class="model-info">
+                    <div>
+                        <h3>The Future Intern</h3>
+                        <span class="price">$49.99</span>
+                        <p class="text-muted">Haptic feedback + Gentle Vibration.</p>
+                    </div>
+                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="badge">MOST POPULAR</div>
+                <img src="pro.png" alt="Pro Model">
+                <div class="model-info">
+                    <div>
+                        <h3>The Associate</h3>
+                        <span class="price">$89.99</span>
+                        <p class="text-muted">Includes Water Spray + Siren.</p>
+                    </div>
+                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
+                </div>
+            </div>
+            <div class="model-card">
+                <div class="badge" style="background: gold; color: black;">LIMITED</div>
+                <img src="gold.png" alt="Gold Model">
+                <div class="model-info">
+                    <div>
+                        <h3>The Partner</h3>
+                        <span class="price">$1,000.00</span>
+                        <p class="text-muted">24K Gold Plated Spring.</p>
+                    </div>
+                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="beta-section">
+        <div class="container">
+            <h2 class="section-title">Live Student Trials</h2>
+            <div class="beta-grid">
+                <div class="beta-item">
+                    <video controls muted loop playsinline preload="metadata" src="Video_Generation_Successful.mp4#t=0.001"></video>
+                    <span class="beta-label">LOG_01: The Mechanism</span>
+                </div>
+                <div class="beta-item">
+                    <video controls muted loop playsinline preload="metadata" src="Video_Generation_OSU_Logo_and_Dream.mp4#t=0.001"></video>
+                    <span class="beta-label">LOG_02: The Dream State</span>
+                </div>
+                <div class="beta-item">
+                    <video controls muted loop playsinline preload="metadata" src="Student_s_Eyes_Forced_Open.mp4#t=0.001"></video>
+                    <span class="beta-label">LOG_03: Forced Entry</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="buy" class="order-section">
+        <div class="container">
+            <div class="order-box">
+                <h2 style="color: var(--accent); margin-bottom: 20px; text-align: center;">Production Update</h2>
+                <img src="box.png" alt="Official Packaging">
+                <p style="font-size: 1rem; line-height: 1.4; margin-bottom: 25px; color: #ccc; text-align: center;">
+                    After weeks of experimentation, the <strong>Professor Ben-David Anti-Sleep Eye-Opener™</strong> has entered final mass production. 
+                    <br><br>
+                    <strong style="color: white; border-bottom: 2px solid var(--accent);">Availability: <span id="availability-date">Loading...</span></strong>
+                </p>
+                <form onsubmit="showModal(); return false;">
+                    <input type="text" placeholder="name.# (e.g., brutus.1)" required>
+                    <select required>
+                        <option value="" disabled selected>Select Model</option>
+                        <option>The Future Intern ($49.99)</option>
+                        <option>The Associate ($89.99)</option>
+                        <option>The Partner ($1,000)</option>
+                    </select>
+                    <button class="btn" style="width:100%;">Join Waitlist</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding: 30px; color: #444;">
+        &copy; 2026 Professor Ben-David Enterprises.
+    </footer>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-box">
+            <h2 style="margin-bottom: 10px;">You're on the list!</h2>
+            <p style="font-size: 1.1rem; color: #555; margin-bottom: 20px;">
+                You are <strong>#4,392</strong> in line.
+                <br><br>
+                Your estimated shipping date is:
+                <br>
+                <strong style="color: var(--accent);"><span id="shipping-date">Loading...</span></strong>
+            </p>
+            <button class="btn" onclick="closeModal()">Worth the wait</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DYNAMIC DATE LOGIC (+3 Months) ---
+        const today = new Date();
+        const futureDate = new Date(today);
+        futureDate.setMonth(today.getMonth() + 3);
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const formattedDate = futureDate.toLocaleDateString('en-US', options);
+        document.getElementById('availability-date').innerText = formattedDate;
+        document.getElementById('shipping-date').innerText = formattedDate;
+
+        // --- MODAL LOGIC ---
+        function showModal() { document.getElementById('successModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('successModal').style.display = 'none'; }
+
+        // --- HERO VIDEO LOOP AT 6.5s ---
+        const heroVideo = document.getElementById('heroVideo');
+        if(heroVideo){
+            heroVideo.addEventListener('timeupdate', function() {
+                if(this.currentTime >= 6.5) { this.currentTime = 0; this.play(); }
+            });
+        }
+    </script>
+</body>
+</html>
