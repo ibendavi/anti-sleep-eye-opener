@@ -1,214 +1,654 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Professor Ben-David Anti-Sleep Eye-Opener</title>
-    <style>
-        /* --- CORE STYLES --- */
-        :root { --bg: #050505; --accent: #bb0000; --text: #fff; --gray: #222; }
-        body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; line-height: 1.5; overflow-x: hidden; }
-        
-        /* --- UTILS --- */
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .btn { display: inline-block; padding: 12px 30px; background: var(--accent); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; border: none; cursor: pointer; font-size: 1rem; width: auto;}
-        .btn:hover { transform: scale(1.05); box-shadow: 0 0 30px var(--accent); }
-        .section-title { font-size: 2.5rem; margin-bottom: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: -1px; }
-        .text-muted { color: #aaa; font-size: 0.9rem; margin-top: 10px; display: block;}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Professor Ben-David Anti-Sleep Eye-Opener (a parody)</title>
+<meta name="description" content="A parody product page for MBA 6223, Week 2: capital budgeting. Run the NPV, IRR and payback of staying awake. Not a real product. Nothing is for sale.">
+<meta property="og:title" content="The Anti-Sleep Eye-Opener (parody)">
+<meta property="og:description" content="Run the NPV of staying awake in lecture. A Week 2 capital-budgeting joke. Nothing is for sale.">
+<meta property="og:image" content="media/hero.jpg">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 32 Q32 6 60 32 Q32 58 4 32Z' fill='%23f4f1ea'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23bb0000'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23000'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07070a; --panel:#111116; --panel2:#16161d; --line:#25252e; --text:#f4f4f6; --muted:#a3a3b0;
+  --accent:#bb0000; --accent2:#ff3d3d; --gold:#e3b341;
+  --s-bar:#6a8ee0; --s-line:#c99412;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:1rem;transition:transform .2s, box-shadow .2s, background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(187,0,0,.55)}
+.btn.ghost{background:transparent;border:1px solid #3a3a46}
+.btn.ghost:hover{border-color:var(--accent2);box-shadow:none}
+.kicker{display:inline-block;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2);font-weight:700;margin-bottom:12px}
+.section{padding:92px 0;border-top:1px solid #15151b}
+.section-title{font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:900}
+.lede{color:var(--muted);max-width:680px;margin:0 0 40px;font-size:1.05rem}
+.center{text-align:center}.center .lede{margin-left:auto;margin-right:auto}
+.fine{font-size:.8rem;color:#7c7c88}
 
-        /* --- NAV --- */
-        nav { padding: 10px 0; position: fixed; width: 100%; top: 0; z-index: 100; background: rgba(5,5,5,0.9); backdrop-filter: blur(10px); border-bottom: 1px solid #222; }
-        .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 0 15px; }
-        .logo { font-weight: 900; font-size: 0.9rem; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.1; }
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,10,.78);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid #1c1c24}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-text{font-weight:900;font-size:.82rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.brand-text span{color:var(--accent2)}
+.nav-links{display:flex;gap:22px;font-size:.9rem;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:#fff}
+nav .btn{padding:9px 18px;font-size:.85rem}
 
-        /* --- HERO --- */
-        header { height: 85vh; min-height: 500px; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; padding-top: 60px;}
-        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.6; }
-        .hero-bg video { width: 100%; height: 100%; object-fit: cover; }
-        .hero-content { z-index: 2; padding: 0 20px; }
-        .hero-content h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin-bottom: 15px; text-shadow: 0 10px 40px black; }
-        .hero-content p { font-size: 1.1rem; color: #ccc; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+/* HERO */
+header.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg video,.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.42;filter:saturate(1.1)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(187,0,0,.25),transparent 55%),linear-gradient(90deg,rgba(7,7,10,.96) 0%,rgba(7,7,10,.72) 48%,rgba(7,7,10,.35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7.2vw,5.6rem);line-height:.95;letter-spacing:-.035em;margin:0 0 20px;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff 0%,#ff6b6b 60%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:1.15rem;color:#d0d0d8;max-width:540px;margin:0 0 28px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.7rem;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.eye-stage{position:relative;aspect-ratio:4/3;width:100%;max-width:520px;justify-self:center}
+.eye-stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(187,0,0,.35),transparent 65%);filter:blur(10px);animation:pulse 6s ease-in-out infinite}
+.eye-stage svg{position:relative;width:100%;height:100%}
+.parody-tag{display:inline-flex;gap:8px;align-items:center;font-size:.78rem;color:#d8d8e0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.parody-tag i{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2);display:inline-block}
 
-        /* --- MODELS GRID --- */
-        .models-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 40px 0; }
-        .model-card { background: #111; border: 1px solid #333; border-radius: 15px; overflow: hidden; transition: 0.3s; position: relative; display: flex; flex-direction: column;}
-        .model-card img { width: 100%; height: 280px; object-fit: cover; }
-        .model-info { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .price { color: var(--accent); font-size: 1.4rem; font-weight: bold; margin: 10px 0; display: block; }
-        .badge { position: absolute; top: 10px; right: 10px; background: var(--accent); color: white; padding: 5px 10px; font-size: 0.7rem; border-radius: 4px; font-weight: bold; }
+/* eye animation (6 s loop: droop, snap, stare) */
+.lid{animation:lid 6s cubic-bezier(.5,0,.3,1) infinite}
+.iris{animation:saccade 6s ease-in-out infinite;transform-origin:200px 160px}
+.zzz{animation:zzz 6s ease-in-out infinite;opacity:0}
+.led{animation:led 6s steps(1) infinite}
+.spring{animation:spring 6s cubic-bezier(.5,0,.3,1) infinite;transform-origin:200px 44px}
+.shock{animation:shock 6s ease-out infinite;transform-origin:200px 160px;opacity:0}
+@keyframes lid{0%{transform:translateY(-150px)}12%{transform:translateY(-150px)}52%{transform:translateY(8px)}56%{transform:translateY(10px)}60%{transform:translateY(-175px)}88%{transform:translateY(-175px)}100%{transform:translateY(-150px)}}
+@keyframes spring{0%,12%{transform:scaleX(1)}52%,56%{transform:scaleX(.82)}60%{transform:scaleX(1.08)}66%,100%{transform:scaleX(1)}}
+@keyframes saccade{0%,10%{transform:translate(0,0) scale(1)}30%{transform:translate(-14px,10px) scale(1)}50%{transform:translate(-4px,18px) scale(1)}60%{transform:translate(0,0) scale(1.12)}85%{transform:translate(0,0) scale(1.12)}100%{transform:translate(0,0) scale(1)}}
+@keyframes zzz{0%,22%{opacity:0;transform:translate(0,0)}36%{opacity:1}55%{opacity:.9;transform:translate(16px,-26px)}58%,100%{opacity:0;transform:translate(16px,-26px)}}
+@keyframes led{0%{fill:#3a0d0d}57%{fill:#ff3d3d}86%{fill:#3a0d0d}}
+@keyframes shock{0%,57%{opacity:0;transform:scale(.6)}60%{opacity:.9;transform:scale(1)}75%{opacity:0;transform:scale(1.5)}100%{opacity:0}}
+@keyframes pulse{0%,100%{opacity:.6}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lid,.iris,.zzz,.led,.spring,.shock,.eye-stage::before,.marquee-track{animation:none!important}.lid{transform:translateY(-175px)}}
 
-        /* --- R&D ARCHIVES --- */
-        .beta-section { padding: 60px 0; background: #0a0a0a; border-top: 1px solid #222; }
-        .beta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .beta-item video { width: 100%; border-radius: 10px; border: 1px solid #333; background: #000; }
-        .beta-label { display: block; margin: 10px 0; font-family: monospace; color: #666; font-size: 0.8rem; text-align: center;}
-        
-        /* --- ORDER BOX --- */
-        .order-section { padding: 60px 0; background: linear-gradient(to top, #111, #050505); }
-        .order-box { background: #111; max-width: 700px; margin: 0 auto; padding: 30px 20px; border-radius: 20px; border: 1px solid #333; }
-        .order-box img { width: 100%; height: auto; display: block; margin: 0 auto 20px; border-radius: 10px; }
-        
-        input, select { width: 100%; padding: 12px; background: #050505; border: 1px solid #333; color: white; margin-bottom: 15px; border-radius: 8px; font-size: 1rem; box-sizing: border-box;}
-        input:focus, select:focus { outline: 1px solid var(--accent); }
+/* MARQUEE */
+.marquee{border-block:1px solid #17171e;background:#0b0b0f;overflow:hidden;padding:18px 0}
+.marquee small{display:block;text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#666673;margin-bottom:10px}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:scroll 38s linear infinite}
+.marquee-track span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:1.25rem;color:#8b8b97;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-        /* --- MODAL --- */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px;}
-        .modal-box { background: #fff; color: #000; padding: 30px; border-radius: 10px; width: 100%; max-width: 400px; text-align: center; }
+/* HOW */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step svg{width:54px;height:54px;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:1.15rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.step .num{font-family:ui-monospace,Consolas,monospace;color:var(--accent2);font-size:.78rem}
 
-        /* --- MOBILE SPECIFIC --- */
-        @media (max-width: 768px) {
-            .section-title { font-size: 2rem; }
-            .logo { font-size: 0.75rem; }
-            .btn { width: 100%; padding: 15px; }
-        }
-    </style>
+/* MODELS */
+.models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.model-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
+.model-card:hover{transform:translateY(-4px);border-color:#3b3b48}
+.model-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 20px 60px rgba(187,0,0,.18)}
+.model-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.badge{position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;padding:5px 10px;font-size:.7rem;border-radius:6px;font-weight:800;letter-spacing:.05em}
+.badge.gold{background:var(--gold);color:#111}
+.model-info{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.model-info h3{margin:0;font-size:1.25rem}
+.price{font-size:1.6rem;font-weight:900;letter-spacing:-.02em}
+.price small{font-size:.8rem;color:var(--muted);font-weight:500}
+.model-info ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.92rem}
+.model-info li{padding:5px 0;border-bottom:1px dashed #23232b}
+.model-info li::before{content:"\2713";color:var(--accent2);margin-right:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.chip{font-size:.78rem;padding:5px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chip.pos{border-color:#2f6b3f;color:#9be3ad}.chip.neg{border-color:#6b2f2f;color:#ffb1b1}
+
+/* CALCULATOR */
+.calc{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;font-size:.88rem;color:#d6d6de;margin-bottom:8px;gap:10px}
+.field label output{font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
+.field .hint{font-size:.75rem;color:#77778a;margin-top:5px}
+select{width:100%;padding:11px 12px;background:#0b0b0f;color:#fff;border:1px solid #30303a;border-radius:10px;font-size:.95rem}
+input[type=range]{width:100%;accent-color:var(--accent2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:1.45rem;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi small{color:#8c8c99;font-size:.75rem}
+.verdict{display:flex;gap:12px;align-items:center;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600;border:1px solid}
+.verdict.ok{background:rgba(46,160,67,.1);border-color:#2f6b3f}
+.verdict.no{background:rgba(187,0,0,.12);border-color:#6b2f2f}
+.verdict .icon{font-size:1.3rem;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:900}
+.verdict.ok .icon{background:#2ea043;color:#06150a}.verdict.no .icon{background:var(--accent2);color:#1a0000}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.chart-head h3{margin:0;font-size:1rem}
+.legend{display:flex;gap:16px;font-size:.8rem;color:#cfcfd8}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.l{height:3px;border-radius:2px;vertical-align:3px;width:16px}
+.chart-wrap{position:relative}
+#chart{width:100%;height:auto;display:block}
+#chart text{fill:#8e8e9c;font-size:11px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:#1d1d26;border:1px solid #3a3a46;border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,-110%);font-variant-numeric:tabular-nums}
+details.table{margin-top:12px;font-size:.85rem;color:var(--muted)}
+details.table summary{cursor:pointer}
+details.table table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+details.table th,details.table td{padding:5px 8px;border-bottom:1px solid #22222a;text-align:right}
+details.table th:first-child,details.table td:first-child{text-align:left}
+
+/* TRIALS */
+.trials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.trial{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.trial video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.trial .meta{padding:14px 16px}
+.trial .log{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--accent2)}
+.trial h3{margin:4px 0 6px;font-size:1.05rem}
+.trial p{margin:0;color:var(--muted);font-size:.88rem}
+.bar{height:6px;border-radius:4px;background:#22222b;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px}
+
+/* TESTIMONIALS */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px}
+.stars{color:var(--gold);letter-spacing:3px}
+.quote blockquote{margin:0;font-size:1.04rem;line-height:1.5}
+.who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.who b{display:block;font-size:.92rem}.who span{font-size:.8rem;color:var(--muted)}
+
+/* ORDER */
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.order img{border-radius:16px;background:#fff}
+.order .panel h2{margin:0 0 8px}
+.ship{font-size:1.05rem;margin:14px 0 20px}
+.ship strong{border-bottom:2px solid var(--accent2)}
+
+/* FAQ */
+.faq{max-width:820px;margin:34px auto 0}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--accent2);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--muted);margin:10px 0 0}
+
+footer{border-top:1px solid #17171e;padding:40px 0 60px;color:#77778a;font-size:.85rem;text-align:center}
+footer p{margin:6px 0}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:100;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-box{background:#fff;color:#111;border-radius:18px;padding:30px;max-width:420px;width:100%;text-align:center;animation:pop .25s ease-out}
+.modal-box h2{margin:0 0 8px}
+.modal-box p{color:#444}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+
+@media (max-width:960px){
+  .hero-grid,.calc,.order{grid-template-columns:1fr}
+  .eye-stage{max-width:380px;order:-1;margin-bottom:-10px}
+  .steps,.models-grid,.trials,.quotes{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+@media (max-width:520px){
+  .container{padding:0 16px}
+  .section{padding:64px 0}
+  .hero{padding-top:90px}
+  .hero-stats{gap:18px}
+  .stat b{font-size:1.35rem}
+  .brand-text{font-size:.7rem}
+  .hero-ctas .btn{flex:1}
+}
+</style>
 </head>
 <body>
 
-    <nav>
-        <div class="container nav-inner">
-            <div class="logo">The Professor Ben-David<br><span style="color:var(--accent)">Anti-Sleep Eye-Opener</span></div>
-            <a href="#buy" class="btn" style="padding: 8px 15px; font-size: 0.8rem; width: auto;">Pre-Order</a>
-        </div>
-    </nav>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32 Q32 6 60 32 Q32 58 4 32Z" fill="#f4f1ea"/><circle cx="32" cy="32" r="12" fill="#bb0000"/><circle cx="32" cy="32" r="5" fill="#000"/><path d="M14 10 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6" stroke="#bbb" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>
+      <span class="brand-text">The Professor Ben-David<br><span>Anti-Sleep Eye-Opener&trade;</span></span>
+    </a>
+    <div class="nav-links"><a href="#how">How it works</a><a href="#models">Models</a><a href="#npv">NPV</a><a href="#trials">Trials</a><a href="#faq">FAQ</a></div>
+    <a href="#waitlist" class="btn">Join waitlist</a>
+  </div>
+</nav>
 
-    <header>
-        <div class="hero-bg">
-            <video id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="hero.png">
-                <source src="video.mp4#t=0.001" type="video/mp4">
-            </video>
-        </div>
-        <div class="container hero-content">
-            <h1>WAKE UP.<br>GET HIRED.</h1>
-            <p>The only biometric device guaranteed to keep your eyes physically open during lectures.</p>
-            <a href="#models" class="btn">View Models</a>
-        </div>
-    </header>
-
-    <section id="models" class="container">
-        <h2 class="section-title" style="margin-top: 60px;">Career Trajectory</h2>
-        <div class="models-grid">
-            <div class="model-card">
-                <img src="standard.png" alt="Standard Model">
-                <div class="model-info">
-                    <div>
-                        <h3>The Future Intern</h3>
-                        <span class="price">$49.99</span>
-                        <p class="text-muted">Haptic feedback + Gentle Vibration.</p>
-                    </div>
-                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
-                </div>
-            </div>
-            <div class="model-card">
-                <div class="badge">MOST POPULAR</div>
-                <img src="pro.png" alt="Pro Model">
-                <div class="model-info">
-                    <div>
-                        <h3>The Associate</h3>
-                        <span class="price">$89.99</span>
-                        <p class="text-muted">Includes Water Spray + Siren.</p>
-                    </div>
-                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
-                </div>
-            </div>
-            <div class="model-card">
-                <div class="badge" style="background: gold; color: black;">LIMITED</div>
-                <img src="gold.png" alt="Gold Model">
-                <div class="model-info">
-                    <div>
-                        <h3>The Partner</h3>
-                        <span class="price">$1,000.00</span>
-                        <p class="text-muted">24K Gold Plated Spring.</p>
-                    </div>
-                    <a href="#buy" class="btn" style="margin-top: 15px;">Select</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="beta-section">
-        <div class="container">
-            <h2 class="section-title">Live Student Trials</h2>
-            <div class="beta-grid">
-                <div class="beta-item">
-                    <video controls muted loop playsinline preload="metadata" src="Video_Generation_Successful.mp4#t=0.001"></video>
-                    <span class="beta-label">LOG_01: The Mechanism</span>
-                </div>
-                <div class="beta-item">
-                    <video controls muted loop playsinline preload="metadata" src="Video_Generation_OSU_Logo_and_Dream.mp4#t=0.001"></video>
-                    <span class="beta-label">LOG_02: The Dream State</span>
-                </div>
-                <div class="beta-item">
-                    <video controls muted loop playsinline preload="metadata" src="Student_s_Eyes_Forced_Open.mp4#t=0.001"></video>
-                    <span class="beta-label">LOG_03: Forced Entry</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="buy" class="order-section">
-        <div class="container">
-            <div class="order-box">
-                <h2 style="color: var(--accent); margin-bottom: 20px; text-align: center;">Production Update</h2>
-                <img src="box.png" alt="Official Packaging">
-                <p style="font-size: 1rem; line-height: 1.4; margin-bottom: 25px; color: #ccc; text-align: center;">
-                    After weeks of experimentation, the <strong>Professor Ben-David Anti-Sleep Eye-Opener™</strong> has entered final mass production. 
-                    <br><br>
-                    <strong style="color: white; border-bottom: 2px solid var(--accent);">Availability: <span id="availability-date">Loading...</span></strong>
-                </p>
-                <form onsubmit="showModal(); return false;">
-                    <input type="text" placeholder="name.# (e.g., brutus.1)" required>
-                    <select required>
-                        <option value="" disabled selected>Select Model</option>
-                        <option>The Future Intern ($49.99)</option>
-                        <option>The Associate ($89.99)</option>
-                        <option>The Partner ($1,000)</option>
-                    </select>
-                    <button class="btn" style="width:100%;">Join Waitlist</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <footer style="text-align:center; padding: 30px; color: #444;">
-        &copy; 2026 Professor Ben-David Enterprises.
-    </footer>
-
-    <div class="modal-overlay" id="successModal">
-        <div class="modal-box">
-            <h2 style="margin-bottom: 10px;">You're on the list!</h2>
-            <p style="font-size: 1.1rem; color: #555; margin-bottom: 20px;">
-                You are <strong>#4,392</strong> in line.
-                <br><br>
-                Your estimated shipping date is:
-                <br>
-                <strong style="color: var(--accent);"><span id="shipping-date">Loading...</span></strong>
-            </p>
-            <button class="btn" onclick="closeModal()">Worth the wait</button>
-        </div>
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <video id="heroVideo" autoplay loop muted playsinline preload="auto" poster="media/hero.jpg">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="container hero-grid">
+    <div>
+      <div class="parody-tag"><i></i> A Week 2 capital-budgeting parody. Nothing here is for sale.</div>
+      <h1>WAKE UP.<br><em>GET HIRED.</em></h1>
+      <p class="sub">The only spring-loaded biometric device engineered to keep your eyes physically open through every lecture on discounted cash flows.</p>
+      <div class="hero-ctas">
+        <a href="#npv" class="btn">Run the NPV</a>
+        <a href="#models" class="btn ghost">View models</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b id="h-npv">+$1,208</b><span>NPV, The Associate</span></div>
+        <div class="stat"><b id="h-irr">361%</b><span>IRR</span></div>
+        <div class="stat"><b id="h-pb">0.28 yrs</b><span>Payback</span></div>
+      </div>
     </div>
+    <div class="eye-stage" aria-label="Animated eye: the eyelid droops, the spring snaps, the eye pops wide open." role="img">
+      <svg viewBox="0 0 400 300">
+        <defs>
+          <clipPath id="eyeClip"><path d="M50 160 Q200 40 350 160 Q200 280 50 160Z"/></clipPath>
+          <radialGradient id="irisG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#d77b3f"/><stop offset=".55" stop-color="#7a3b1d"/><stop offset="1" stop-color="#2b120a"/></radialGradient>
+          <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98f6d"/><stop offset="1" stop-color="#a86d4f"/></linearGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f5"/><stop offset="1" stop-color="#8b8b95"/></linearGradient>
+        </defs>
+        <!-- frame arms -->
+        <path d="M44 150 Q40 70 120 52 M356 150 Q360 70 280 52" stroke="url(#metal)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- spring -->
+        <g class="spring">
+          <polyline points="110,44 122,30 134,58 146,30 158,58 170,30 182,58 194,30 206,58 218,30 230,58 242,30 254,58 266,30 278,58 290,44" fill="none" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="186" y="34" width="28" height="20" rx="5" fill="#1c1c22" stroke="#555" />
+          <circle class="led" cx="200" cy="44" r="5" fill="#3a0d0d"/>
+        </g>
+        <!-- eye -->
+        <path d="M50 160 Q200 40 350 160 Q200 280 50 160Z" fill="#f6f2ea"/>
+        <g clip-path="url(#eyeClip)">
+          <path d="M50 160 Q200 40 350 160 Q200 280 50 160Z" fill="none" stroke="#e6b9a8" stroke-width="18" opacity=".6"/>
+          <g class="iris">
+            <circle cx="200" cy="160" r="54" fill="url(#irisG)"/>
+            <circle cx="200" cy="160" r="23" fill="#050505"/>
+            <circle cx="214" cy="146" r="9" fill="#fff" opacity=".9"/>
+            <circle cx="186" cy="176" r="4" fill="#fff" opacity=".5"/>
+          </g>
+          <g class="lid">
+            <path d="M30 -40 H370 V150 Q200 215 30 150Z" fill="url(#lidG)"/>
+            <path d="M44 152 Q200 212 356 152" stroke="#2a1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+        <path d="M50 160 Q200 40 350 160 Q200 280 50 160Z" fill="none" stroke="#2a1a14" stroke-width="5"/>
+        <!-- clamp hooks -->
+        <path d="M130 52 Q128 84 140 100 M270 52 Q272 84 260 100" stroke="url(#metal)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle class="shock" cx="200" cy="160" r="150" fill="none" stroke="#ff3d3d" stroke-width="4"/>
+        <g class="zzz" font-family="Georgia,serif" font-weight="700" fill="#cfd6ff">
+          <text x="318" y="96" font-size="26">z</text><text x="338" y="72" font-size="34">Z</text><text x="362" y="42" font-size="44">Z</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
 
-    <script>
-        // --- DYNAMIC DATE LOGIC (+3 Months) ---
-        const today = new Date();
-        const futureDate = new Date(today);
-        futureDate.setMonth(today.getMonth() + 3);
-        const options = { year: 'numeric', month: 'long', day: 'numeric' };
-        const formattedDate = futureDate.toLocaleDateString('en-US', options);
-        document.getElementById('availability-date').innerText = formattedDate;
-        document.getElementById('shipping-date').innerText = formattedDate;
+<div class="marquee" aria-label="Fictional press mentions">
+  <small>As (not really) featured in</small>
+  <div class="marquee-track">
+    <span>The Discounted Cash Flow Times</span><span>Present Value Quarterly</span><span>Annuity Today</span><span>The Perpetuity Post</span><span>Payback Period Monthly</span><span>IRR Weekly</span><span>The Hurdle Rate Herald</span>
+    <span aria-hidden="true">The Discounted Cash Flow Times</span><span aria-hidden="true">Present Value Quarterly</span><span aria-hidden="true">Annuity Today</span><span aria-hidden="true">The Perpetuity Post</span><span aria-hidden="true">Payback Period Monthly</span><span aria-hidden="true">IRR Weekly</span><span aria-hidden="true">The Hurdle Rate Herald</span>
+  </div>
+</div>
 
-        // --- MODAL LOGIC ---
-        function showModal() { document.getElementById('successModal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('successModal').style.display = 'none'; }
+<section class="section" id="how">
+  <div class="container">
+    <div class="center"><span class="kicker">How it works</span><h2 class="section-title">Three steps between you and a positive NPV.</h2><p class="lede">Patented eyelid-droop detection, a calibrated spring, and absolutely no regard for your comfort.</p></div>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#1b1b23"/><path d="M8 28 Q27 12 46 28 Q27 44 8 28Z" fill="none" stroke="#ff3d3d" stroke-width="3"/><path d="M8 28 Q27 36 46 28" stroke="#ff3d3d" stroke-width="3" fill="none"/><path d="M27 8 v6 M17 10 l3 5 M37 10 l-3 5" stroke="#999" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="num">STEP 01</div><h3>Detect the droop</h3><p>An eyelid sensor spots the first sign of a slide titled &ldquo;Equivalent Annual Annuity.&rdquo;</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#1b1b23"/><polyline points="8,27 12,19 17,35 22,19 27,35 32,19 37,35 42,19 46,27" fill="none" stroke="#ff3d3d" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="num">STEP 02</div><h3>Deploy the spring</h3><p>A 24-coil tension spring restores full eyelid elevation in 40 milliseconds. Results may sting.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="14" fill="#1b1b23"/><path d="M10 40 L20 30 L28 35 L44 16" stroke="#ff3d3d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 16 h8 v8" stroke="#ff3d3d" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="num">STEP 03</div><h3>Capture the cash flows</h3><p>You absorb NPV, IRR and payback. You ace the exam. Your future self discounts the pain at 8%.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // --- HERO VIDEO LOOP AT 6.5s ---
-        const heroVideo = document.getElementById('heroVideo');
-        if(heroVideo){
-            heroVideo.addEventListener('timeupdate', function() {
-                if(this.currentTime >= 6.5) { this.currentTime = 0; this.play(); }
-            });
-        }
-    </script>
+<section class="section" id="models">
+  <div class="container">
+    <div class="center"><span class="kicker">Career trajectory</span><h2 class="section-title">Pick a model. Then justify it.</h2><p class="lede">Every model ships with an investment case. The chips show NPV, IRR and payback under the assumptions in the calculator below, and they update as you move its sliders.</p></div>
+    <div class="models-grid">
+      <div class="model-card">
+        <img src="media/standard.jpg" alt="Close-up of the Standard model: a silver spring mounted above a pair of glasses" width="800" height="450">
+        <div class="model-info">
+          <h3>The Future Intern</h3>
+          <div class="price">$49.99 <small>one-time</small></div>
+          <ul><li>Haptic feedback</li><li>Gentle vibration</li><li>Annual upkeep: $10 in springs</li></ul>
+          <div class="chips" data-model="intern"></div>
+        </div>
+      </div>
+      <div class="model-card featured">
+        <div class="badge">MOST POPULAR</div>
+        <img src="media/pro.jpg" alt="Close-up of the Associate model: a spring plus a small water-spray nozzle" width="800" height="450">
+        <div class="model-info">
+          <h3>The Associate</h3>
+          <div class="price">$89.99 <small>one-time</small></div>
+          <ul><li>Everything in Intern</li><li>Water spray + siren</li><li>Annual upkeep: $25 in water</li></ul>
+          <div class="chips" data-model="associate"></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="badge gold">LIMITED</div>
+        <img src="media/gold.jpg" alt="Close-up of the Partner model: a gold-plated spring and frame" width="800" height="450">
+        <div class="model-info">
+          <h3>The Partner</h3>
+          <div class="price">$1,000.00 <small>one-time</small></div>
+          <ul><li>24K gold-plated spring</li><li>Monogrammed eyelid hooks</li><li>Annual upkeep: $150 in polish</li></ul>
+          <div class="chips" data-model="partner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="npv">
+  <div class="container">
+    <div class="center"><span class="kicker">Investment committee</span><h2 class="section-title">The NPV of staying awake.</h2><p class="lede">Week 2 in one widget. Year 0 is the device price. Every later year pays the salary bump from actually learning finance, minus upkeep and the dignity cost of wearing this on Zoom. Move the sliders and watch NPV, IRR and payback respond.</p></div>
+    <div class="calc">
+      <div class="panel" id="inputs">
+        <div class="field"><label for="m">Model</label>
+          <select id="m"><option value="intern">The Future Intern ($49.99)</option><option value="associate" selected>The Associate ($89.99)</option><option value="partner">The Partner ($1,000)</option></select></div>
+        <div class="field"><label for="b">Annual salary bump from staying awake <output id="bo">$500</output></label><input type="range" id="b" min="0" max="5000" step="50" value="500"><div class="hint">Conservative, per the professor.</div></div>
+        <div class="field"><label for="d">Annual dignity cost <output id="do">$150</output></label><input type="range" id="d" min="0" max="1000" step="10" value="150"><div class="hint">What you would pay to not look like this on camera.</div></div>
+        <div class="field"><label for="r">Discount rate <output id="ro">8%</output></label><input type="range" id="r" min="0" max="30" step="0.5" value="8"><div class="hint">Your opportunity cost of capital (and of sleep).</div></div>
+        <div class="field" style="margin-bottom:0"><label for="t">Years the benefit lasts <output id="to">5</output></label><input type="range" id="t" min="1" max="30" step="1" value="5"><div class="hint">Try 10 years on The Partner.</div></div>
+      </div>
+      <div>
+        <div class="kpis">
+          <div class="kpi"><span>NPV</span><b id="k-npv">+$1,208</b><small id="k-pi">PI 14.42</small></div>
+          <div class="kpi"><span>IRR</span><b id="k-irr">361%</b><small>hurdle <span id="k-r">8%</span></small></div>
+          <div class="kpi"><span>Payback</span><b id="k-pb">0.28 yrs</b><small id="k-pbx">about 14 weeks</small></div>
+          <div class="kpi"><span>Disc. payback</span><b id="k-dpb">0.30 yrs</b><small>at the discount rate</small></div>
+        </div>
+        <div class="verdict ok" id="verdict" role="status"><div class="icon" id="v-icon">&#10003;</div><div id="v-text">ACCEPT. NPV is positive. Your eyelids do not get a vote.</div></div>
+        <div class="panel">
+          <div class="chart-head"><h3>Cash flows by year ($)</h3>
+            <div class="legend"><span><i style="background:var(--s-bar)"></i>Net cash flow</span><span><i class="l" style="background:var(--s-line)"></i>Cumulative PV (NPV path)</span></div></div>
+          <div class="chart-wrap"><svg id="chart" viewBox="0 0 640 280" role="img" aria-label="Bar chart of annual net cash flows with a line for cumulative present value"></svg><div class="tip" id="tip"></div></div>
+          <details class="table"><summary>Show as a table</summary><table><thead><tr><th>Year</th><th>Net cash flow</th><th>PV</th><th>Cumulative PV</th></tr></thead><tbody id="tbl"></tbody></table></details>
+          <noscript><p class="fine">The calculator needs JavaScript. The numbers above are for The Associate at the default inputs.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="trials">
+  <div class="container">
+    <div class="center"><span class="kicker">Clinical evidence</span><h2 class="section-title">Live student trials.</h2><p class="lede">Footage from our R&amp;D lab. Subjects are AI-generated, and so is their enthusiasm. Click to play.</p></div>
+    <div class="trials">
+      <div class="trial">
+        <video controls muted loop playsinline preload="none" poster="media/log01.jpg"><source src="Video_Generation_Successful.mp4" type="video/mp4"></video>
+        <div class="meta"><div class="log">LOG_01 // THE MECHANISM</div><h3>Goggles engaged</h3><p>Subject reached the amortization table. Eyelid uptime: 99.7%.</p><div class="bar"><i style="width:99.7%"></i></div></div>
+      </div>
+      <div class="trial">
+        <video controls muted loop playsinline preload="none" poster="media/log02.jpg"><source src="Video_Generation_OSU_Logo_and_Dream.mp4" type="video/mp4"></video>
+        <div class="meta"><div class="log">LOG_02 // THE DREAM STATE</div><h3>Droop detected, droop denied</h3><p>Forehead LED fired 0.04 seconds after the first yawn.</p><div class="bar"><i style="width:94%"></i></div></div>
+      </div>
+      <div class="trial">
+        <video controls muted loop playsinline preload="none" poster="media/log03.jpg"><source src="Student_s_Eyes_Forced_Open.mp4" type="video/mp4"></video>
+        <div class="meta"><div class="log">LOG_03 // FORCED ENTRY</div><h3>Full extension</h3><p>Subject now able to compute IRR by hand. Side effects: none reported, mostly.</p><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="center"><span class="kicker">Testimonials</span><h2 class="section-title">Students can't stop opening their eyes.</h2><p class="lede">All reviewers are fictional. So is the product.</p></div>
+    <div class="quotes">
+      <figure class="quote"><div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;I used to think IRR was the sound I made when I nodded off. Now I know it's the rate that sets NPV to zero.&rdquo;</blockquote><figcaption class="who"><div class="avatar" style="background:linear-gradient(135deg,#bb0000,#5a0000)">JD</div><div><b>Jordan D.</b><span>Evening MBA, Section 4692 (fictional)</span></div></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="4 out of 5">&#9733;&#9733;&#9733;&#9733;<span style="opacity:.3">&#9733;</span></div><blockquote>&ldquo;Payback was 14 weeks. My eyes have been open for 31. That's a strictly dominant strategy.&rdquo;</blockquote><figcaption class="who"><div class="avatar" style="background:linear-gradient(135deg,#3d5fb8,#1d2f5e)">PK</div><div><b>Priya K.</b><span>Future Associate (fictional)</span></div></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Bought The Partner. Negative NPV over five years, but I plan to work for 40. Sunk cost? Never heard of it.&rdquo;</blockquote><figcaption class="who"><div class="avatar" style="background:linear-gradient(135deg,#c99412,#6b4c05)">MT</div><div><b>Marcus T.</b><span>Week 2 survivor (fictional)</span></div></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="waitlist">
+  <div class="container order">
+    <img src="media/box.jpg" alt="Three cartoon product boxes for the Intern, Associate and Partner models" width="1400" height="450">
+    <div class="panel">
+      <span class="kicker">Production update</span>
+      <h2>Now in final mass production.</h2>
+      <p style="color:var(--muted);margin:0">After weeks of experimentation, the Professor Ben-David Anti-Sleep Eye-Opener&trade; is almost ready. Like every startup's launch date, it is always three months away.</p>
+      <p class="ship">Availability: <strong id="availability-date">three months from today</strong></p>
+      <div class="field"><label for="wm">Model</label><select id="wm"><option>The Future Intern ($49.99)</option><option selected>The Associate ($89.99)</option><option>The Partner ($1,000)</option></select></div>
+      <button class="btn" style="width:100%" id="joinBtn" type="button">Join the (imaginary) waitlist</button>
+      <p class="fine" style="margin-top:10px">No form, no data, no payment. The button only opens a joke.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="center"><span class="kicker">FAQ</span><h2 class="section-title">Questions from the investment committee.</h2></div>
+    <div class="faq">
+      <details><summary>Is this a real product?</summary><p>No. It is a parody built for MBA 6223, Week 2 (project evaluation: NPV, IRR and payback). Nothing is for sale, nothing ships, and this page collects no data.</p></details>
+      <details><summary>Why is the NPV of The Partner negative?</summary><p>At $1,000 up front and $150 a year in gold polish, five years of benefits don't cover the cost at 8%. Stretch the horizon to 10 years and it flips. That's the point: the same project can be good or bad depending on the cash flows you can defend.</p></details>
+      <details><summary>Why is the IRR on The Intern so high?</summary><p>Tiny outlay, big recurring benefit. IRR rewards small investments with large relative returns, which is exactly why you rank mutually exclusive projects by NPV, not IRR.</p></details>
+      <details><summary>Is payback a good decision rule?</summary><p>It ignores everything after the cutoff and (in its simple form) the time value of money. Fine for a quick sanity check, bad as the final word. Compare the two payback numbers in the calculator.</p></details>
+      <details><summary>When will it ship?</summary><p>Three months from whenever you read this question.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p><strong>Parody.</strong> A teaching joke for MBA 6223 Finance. Not a real product, not a real company, not medical advice. Please do not attach springs to your face.</p>
+    <p>Trial videos and product images are AI-generated. Page graphics and animations are original SVG/CSS.</p>
+    <p>&copy; 2026 Professor Ben-David Enterprises (also not real).</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
+  <div class="modal-box">
+    <h2 id="mh">You're on the list!</h2>
+    <p>You are <strong>#<span id="qpos">4,392</span></strong> in line for <strong id="qmodel">The Associate</strong>.</p>
+    <p>Estimated shipping date:<br><strong style="color:var(--accent)" id="shipping-date">three months from today</strong></p>
+    <p style="font-size:.85rem">Delaying delivery by one quarter at <span id="qrate">8%</span> costs you about <strong id="qcost">$23</strong> of NPV. Worth the wait.</p>
+    <button class="btn" type="button" id="closeBtn">Worth the wait</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MODELS = {
+    intern:    {name:"The Future Intern", price:49.99, upkeep:10},
+    associate: {name:"The Associate",     price:89.99, upkeep:25},
+    partner:   {name:"The Partner",       price:1000,  upkeep:150}
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt0 = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+  function money(x){ var s = "$" + fmt0.format(Math.abs(Math.round(x))); return (x < -0.5 ? "−" : (x > 0.5 ? "+" : "")) + s; }
+  function moneyPlain(x){ return (x < -0.5 ? "−$" : "$") + fmt0.format(Math.abs(Math.round(x))); }
+  function pct(x){ if (x === null) return "n/a"; if (x > 10) return ">1,000%"; var v = Math.round(x*1000)/10; if (v === 0) v = 0; return v.toLocaleString("en-US") + "%"; }
+
+  function flows(model, b, d, T){
+    var m = MODELS[model], cf = [-m.price], net = b - d - m.upkeep;
+    for (var t = 1; t <= T; t++) cf.push(net);
+    return cf;
+  }
+  function npv(cf, r){ var s = 0; for (var t = 0; t < cf.length; t++) s += cf[t] / Math.pow(1 + r, t); return s; }
+  function irr(cf){
+    if (cf.slice(1).reduce(function(a,c){return a + c;}, 0) <= -cf[0]) {
+      // total inflows never cover the outlay: IRR is negative or undefined
+      var lo = -0.99, hi = 0;
+      if (npv(cf, lo) * npv(cf, hi) > 0) return null;
+      for (var i = 0; i < 200; i++){ var mid=(lo+hi)/2; if (npv(cf, mid) > 0) lo = mid; else hi = mid; }
+      return (lo+hi)/2;
+    }
+    var a = 0, z = 1000;
+    if (npv(cf, a) < 0) return null;
+    for (var j = 0; j < 300; j++){ var md=(a+z)/2; if (npv(cf, md) > 0) a = md; else z = md; }
+    return (a+z)/2;
+  }
+  function payback(cf, r){
+    var cum = cf[0];
+    for (var t = 1; t < cf.length; t++){
+      var v = cf[t] / Math.pow(1 + r, t);
+      if (cum + v >= 0 && v > 0) return (t - 1) + (-cum / v);
+      cum += v;
+    }
+    return null;
+  }
+  function analyze(model, b, d, r, T){
+    var cf = flows(model, b, d, T);
+    return { cf:cf, npv:npv(cf, r), irr:irr(cf), pb:payback(cf, 0), dpb:payback(cf, r), pi:npv(cf, r)/(-cf[0]) + 1 };
+  }
+  function yrs(x){ return x === null ? "Never" : (x < 10 ? x.toFixed(2) : x.toFixed(1)) + " yrs"; }
+
+  // ---------- chart ----------
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function draw(res, r){
+    var svg = $("chart"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var cw = svg.parentNode.clientWidth || 640, W = Math.round(Math.max(330, Math.min(640, cw))), H = W < 480 ? 250 : 280, L = W < 480 ? 50 : 58, R = 14, Tp = 14, B = 34;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var cf = res.cf, n = cf.length, cum = [], c = 0;
+    for (var t = 0; t < n; t++){ c += cf[t] / Math.pow(1 + r, t); cum.push(c); }
+    var vals = cf.concat(cum, [0]);
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    // "nice" tick step (1, 2, 2.5 or 5 times a power of ten), axis snapped to it
+    var raw = (hi - lo) / 4 || 10, mag = Math.pow(10, Math.floor(Math.log10(raw))), nice = mag;
+    [1, 2, 2.5, 5, 10].some(function(f){ if (f * mag >= raw){ nice = f * mag; return true; } return false; });
+    lo = Math.floor(lo / nice) * nice; hi = Math.ceil(hi / nice) * nice;
+    if (hi - cum[cum.length-1] < nice * 0.25) hi += nice; // headroom for the NPV label
+    var y = function(v){ return Tp + (hi - v) / (hi - lo) * (H - Tp - B); };
+    var step = (W - L - R) / n, bw = Math.max(3, Math.min(34, step * 0.62));
+    var x = function(i){ return L + step * (i + 0.5); };
+    // grid + y ticks
+    for (var v = lo; v <= hi + nice/2; v += nice){
+      var yy = y(v);
+      el("line", {x1:L, x2:W-R, y1:yy, y2:yy, stroke:"#22222b", "stroke-width":1}, svg);
+      var tx = el("text", {x:L-8, y:yy+4, "text-anchor":"end"}, svg); tx.textContent = moneyPlain(v);
+    }
+    el("line", {x1:L, x2:W-R, y1:y(0), y2:y(0), stroke:"#5a5a66", "stroke-width":1}, svg);
+    var every = n > 16 ? 5 : (n > 9 ? 2 : 1);
+    var hits = [];
+    for (var i = 0; i < n; i++){
+      var top = Math.min(y(0), y(cf[i])), h = Math.max(1, Math.abs(y(cf[i]) - y(0)));
+      var rr = Math.min(4, bw/2, h);
+      // bar with 4px rounded data-end, square at baseline
+      var x0 = x(i) - bw/2, x1 = x(i) + bw/2, d;
+      if (cf[i] >= 0) d = "M"+x0+","+(top+h)+"V"+(top+rr)+"Q"+x0+","+top+" "+(x0+rr)+","+top+"H"+(x1-rr)+"Q"+x1+","+top+" "+x1+","+(top+rr)+"V"+(top+h)+"Z";
+      else d = "M"+x0+","+top+"V"+(top+h-rr)+"Q"+x0+","+(top+h)+" "+(x0+rr)+","+(top+h)+"H"+(x1-rr)+"Q"+x1+","+(top+h)+" "+x1+","+(top+h-rr)+"V"+top+"Z";
+      el("path", {d:d, fill:"var(--s-bar)"}, svg);
+      if (i % every === 0 || i === n-1){ var lb = el("text", {x:x(i), y:H-12, "text-anchor":"middle"}, svg); lb.textContent = i; }
+      hits.push(i);
+    }
+    var xl = el("text", {x:W-R, y:H-1, "text-anchor":"end"}, svg); xl.textContent = "Year";
+    // cumulative PV line
+    var pts = cum.map(function(v,i){ return x(i)+","+y(v); }).join(" ");
+    el("polyline", {points:pts, fill:"none", stroke:"var(--s-line)", "stroke-width":2, "stroke-linejoin":"round"}, svg);
+    // end marker + direct label
+    var last = n - 1;
+    el("circle", {cx:x(last), cy:y(cum[last]), r:4.5, fill:"var(--s-line)", stroke:"#111116", "stroke-width":2}, svg);
+    var nl = el("text", {x:Math.min(x(last), W-R-4), y:y(cum[last]) - 10, "text-anchor":"end", style:"fill:#e8e8ee;font-weight:700;font-size:12px"}, svg);
+    nl.textContent = "NPV " + money(cum[last]);
+    // discounted payback marker
+    if (res.dpb !== null){
+      var px = L + step * (res.dpb + 0.5);
+      el("line", {x1:px, x2:px, y1:Tp, y2:H-B, stroke:"#8e8e9c", "stroke-width":1, "stroke-dasharray":"3 4"}, svg);
+      var pl = el("text", {x:px + 5, y:Tp + 10, "text-anchor":"start", style:"fill:#cfcfd8;font-size:11px"}, svg);
+      pl.textContent = "Disc. payback";
+      if (px > W - 110){ pl.setAttribute("x", px - 5); pl.setAttribute("text-anchor", "end"); }
+    }
+    // hover layer: full-height hit columns
+    var tip = $("tip"), wrap = svg.parentNode, guide = el("line", {x1:0,x2:0,y1:Tp,y2:H-B,stroke:"#ffffff",opacity:0,"stroke-width":1}, svg);
+    hits.forEach(function(i){
+      var hc = el("rect", {x:L + step*i, y:Tp, width:step, height:H-Tp-B, fill:"transparent", tabindex:-1}, svg);
+      function show(){
+        guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i)); guide.setAttribute("opacity", .25);
+        tip.innerHTML = "<b>Year " + i + "</b><br>Net cash flow: " + moneyPlain(cf[i]) + "<br>Cumulative PV: " + moneyPlain(cum[i]);
+        var box = svg.getBoundingClientRect(), s = box.width / W;
+        tip.style.left = Math.max(70, Math.min(box.width - 70, x(i) * s)) + "px";
+        tip.style.top = (Math.min(y(cf[i]), y(cum[i])) * s) + "px";
+        tip.style.opacity = 1;
+      }
+      hc.addEventListener("mouseenter", show); hc.addEventListener("touchstart", show, {passive:true});
+      hc.addEventListener("mouseleave", function(){ tip.style.opacity = 0; guide.setAttribute("opacity", 0); });
+    });
+    // table
+    var rows = "";
+    for (var q = 0; q < n; q++) rows += "<tr><td>" + q + "</td><td>" + moneyPlain(cf[q]) + "</td><td>" + moneyPlain(cf[q]/Math.pow(1+r,q)) + "</td><td>" + moneyPlain(cum[q]) + "</td></tr>";
+    $("tbl").innerHTML = rows;
+  }
+
+  function getInputs(){
+    return { m:$("m").value, b:+$("b").value, d:+$("d").value, r:+$("r").value/100, T:+$("t").value };
+  }
+  function update(){
+    var p = getInputs(), res = analyze(p.m, p.b, p.d, p.r, p.T);
+    $("bo").textContent = "$" + fmt0.format(p.b); $("do").textContent = "$" + fmt0.format(p.d);
+    $("ro").textContent = (p.r*100) + "%"; $("to").textContent = p.T; $("k-r").textContent = (p.r*100) + "%";
+    $("k-npv").textContent = money(res.npv); $("k-pi").textContent = "PI " + res.pi.toFixed(2);
+    $("k-irr").textContent = pct(res.irr);
+    $("k-pb").textContent = yrs(res.pb);
+    $("k-pbx").textContent = res.pb === null ? "within the horizon" : (res.pb < 1 ? "about " + Math.max(1, Math.round(res.pb*52)) + " weeks" : "undiscounted");
+    $("k-dpb").textContent = yrs(res.dpb);
+    var ok = res.npv >= 0, v = $("verdict");
+    v.className = "verdict " + (ok ? "ok" : "no");
+    $("v-icon").innerHTML = ok ? "&#10003;" : "&#10007;";
+    $("v-text").textContent = ok ? "ACCEPT. NPV is positive. Your eyelids do not get a vote."
+      : "REJECT. NPV is negative at " + (p.r*100) + "%. Even a gold spring can't fix bad cash flows. Try a longer horizon.";
+    draw(res, p.r);
+    // model chips use the current benefit, dignity, rate and horizon
+    Object.keys(MODELS).forEach(function(k){
+      var a = analyze(k, p.b, p.d, p.r, p.T), box = document.querySelector('.chips[data-model="'+k+'"]');
+      if (box) box.innerHTML = '<span class="chip ' + (a.npv >= 0 ? "pos" : "neg") + '">NPV ' + money(a.npv) + '</span><span class="chip">IRR ' + pct(a.irr) + '</span><span class="chip">Payback ' + yrs(a.pb) + '</span>';
+    });
+  }
+  ["m","b","d","r","t"].forEach(function(id){ $(id).addEventListener("input", update); });
+  var rz; window.addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(update, 150); });
+
+  // hero stats fixed at the default case (The Associate, $500, $150, 8%, 5 yrs)
+  var h = analyze("associate", 500, 150, 0.08, 5);
+  $("h-npv").textContent = money(h.npv); $("h-irr").textContent = pct(h.irr); $("h-pb").textContent = yrs(h.pb);
+  update();
+
+  // ---------- always three months away ----------
+  function addMonths(d, k){
+    var r = new Date(d.getFullYear(), d.getMonth() + k, 1);
+    var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+    r.setDate(Math.min(d.getDate(), last));
+    return r;
+  }
+  var ship = addMonths(new Date(), 3).toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
+  $("availability-date").textContent = ship;
+  $("shipping-date").textContent = ship;
+
+  // ---------- joke waitlist (no data leaves the page) ----------
+  var modal = $("modal");
+  $("joinBtn").addEventListener("click", function(){
+    var label = $("wm").value.replace(/\s*\(.*\)$/, ""), key = label.indexOf("Intern") > -1 ? "intern" : (label.indexOf("Partner") > -1 ? "partner" : "associate");
+    var p = getInputs(), a = analyze(key, p.b, p.d, p.r, p.T);
+    $("qmodel").textContent = label; $("qrate").textContent = (p.r*100) + "%";
+    $("qpos").textContent = fmt0.format(4392 + Math.floor(Math.random() * 300));
+    $("qcost").textContent = moneyPlain(Math.abs(a.npv - a.npv / Math.pow(1 + p.r, 0.25)));
+    modal.classList.add("open"); $("closeBtn").focus();
+  });
+  function closeModal(){ modal.classList.remove("open"); }
+  $("closeBtn").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+  // respect reduced motion for the hero video
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ var hv = $("heroVideo"); if (hv){ hv.removeAttribute("autoplay"); hv.pause(); } }
+})();
+</script>
 </body>
 </html>
